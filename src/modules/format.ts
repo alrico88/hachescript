@@ -1,4 +1,4 @@
-import {isArray} from './types';
+import { isArray } from "./types.ts";
 
 /**
  * Only adds spaces if they're needed
@@ -8,7 +8,7 @@ import {isArray} from './types';
  * @return {string} The string without unneeded spaces
  */
 export function preventSpaces(elements: string[]): string {
-  const elementsWithContent = elements.filter((d) => d !== '');
+  const elementsWithContent = elements.filter((d) => d !== "");
   const len = elementsWithContent.length;
 
   return elementsWithContent.reduce((agg, element, index) => {
@@ -17,7 +17,7 @@ export function preventSpaces(elements: string[]): string {
     agg += doesNotNeedSpace ? element : `${element} `;
 
     return agg;
-  }, '');
+  }, "");
 }
 
 /**
@@ -31,7 +31,7 @@ export function formatContent(content: string | string[]): string {
   if (isArray(content)) {
     const casted = content as string[];
 
-    return casted.join('');
+    return casted.join("");
   } else {
     return content as string;
   }

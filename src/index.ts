@@ -1,9 +1,9 @@
-import {HTMLAttrs, populateAttributes} from './modules/attributes';
-import {populateClass} from './modules/classNames';
-import {formatContent, preventSpaces} from './modules/format';
-import {populateId} from './modules/id';
-import {parseSelector} from './modules/parser';
-import {isSelfClosingTag} from './modules/tags';
+import { type HTMLAttrs, populateAttributes } from "./modules/attributes.ts";
+import { populateClass } from "./modules/classNames.ts";
+import { formatContent, preventSpaces } from "./modules/format.ts";
+import { populateId } from "./modules/id.ts";
+import { parseSelector } from "./modules/parser.ts";
+import { isSelfClosingTag } from "./modules/tags.ts";
 
 /**
  * Creates an HTML string from a selector, content, and attributes
@@ -15,25 +15,35 @@ import {isSelfClosingTag} from './modules/tags';
  * @param {HTMLAttrs} [attributes={}] Additional attributes to add to the tag
  * @return {string} The resulting HTML string
  */
-export function h(selector: string, content: string | string[], attributes: HTMLAttrs = {}): string {
-  const {tag, id, classNames} = parseSelector(selector, attributes);
+export function h(
+  selector: string,
+  content: string | string[],
+  attributes: HTMLAttrs = {},
+): string {
+  const { tag, id, classNames } = parseSelector(selector, attributes);
 
   const isSelfClosing = isSelfClosingTag(tag);
 
-  const cleanMarkup = preventSpaces([tag, populateId(id), populateClass(classNames), populateAttributes(attributes)]);
+  const cleanMarkup = preventSpaces([
+    tag,
+    populateId(id),
+    populateClass(classNames),
+    populateAttributes(attributes),
+  ]);
 
-  const closeBeginningTag = isSelfClosing ? '/>' : '>';
+  const closeBeginningTag = isSelfClosing ? "/>" : ">";
 
-  const closeEndingTag = !isSelfClosing ? `</${tag}>` : '';
+  const closeEndingTag = !isSelfClosing ? `</${tag}>` : "";
 
   const formattedContent = formatContent(content);
 
   return `<${cleanMarkup}${closeBeginningTag}${formattedContent}${closeEndingTag}`;
 }
 
-export {parseSelector, Selector} from './modules/parser';
+export { parseSelector } from "./modules/parser.ts";
+export type { Selector } from "./modules/parser.ts";
 
-export {HTMLAttrs};
+export type { HTMLAttrs };
 
 /**
  * Joins an array of hachescript strings together
@@ -44,6 +54,6 @@ export {HTMLAttrs};
  * @param {string} [separator=''] The value to join by. By default an empty string ''
  * @return {string} The joined string
  */
- export function joinArrayOfH(array: string[], separator = ''): string {
+export function joinArrayOfH(array: string[], separator = ""): string {
   return array.join(separator);
 }

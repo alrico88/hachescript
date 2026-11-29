@@ -15,32 +15,32 @@ Using yarn, `yarn add hachescript`.
 Using `import`
 
 ```javascript
-import { h } from 'hachescript';
+import { h } from "hachescript";
 
 const str = h(
-  'div#myId.myClass', // the selector. supports ID and multiple classes
-  'hello world', // The content. Can be a simple string, another HTML tag created by hachescript, or an array of them
+  "div#myId.myClass", // the selector. supports ID and multiple classes
+  "hello world", // The content. Can be a simple string, another HTML tag created by hachescript, or an array of them
   {
-    dataIndex: 'hello',
-    class: ['text-muted', 'text-primary'],
-  } // Additional attributes. camelCase will be converted to kebab-case
+    dataIndex: "hello",
+    class: ["text-muted", "text-primary"],
+  }, // Additional attributes. camelCase will be converted to kebab-case
 );
 
 // str is '<div id="myId" class="myClass text-muted text-primary" data-index="hello">hello world</div>'
 ```
 
-In a CommonJS environment
+In a CommonJS environment (requires a Node.js version with `require(esm)` support, 20.19+ or 22.12+, since the package is ESM-only)
 
 ```javascript
-const { h } = require('hachescript');
+const { h } = require("hachescript");
 
 const str = h(
-  'img', // self closing tags will be detected
-  '', // Always provide a content nevertheless
+  "img", // self closing tags will be detected
+  "", // Always provide a content nevertheless
   {
-    src: 'dog.png',
-    class: 'rounded',
-  }
+    src: "dog.png",
+    class: "rounded",
+  },
 );
 
 // str is '<img class="rounded" src="dog.png"/>'

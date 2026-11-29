@@ -5,8 +5,8 @@
  * @param {(string | string[])} element Element to check
  * @return {boolean}
  */
-export function isString(element: string | string[] | {[name: string]: any}): boolean {
-  return typeof element === 'string';
+export function isString(element: string | string[] | { [name: string]: any }): boolean {
+  return typeof element === "string";
 }
 
 /**
@@ -16,7 +16,7 @@ export function isString(element: string | string[] | {[name: string]: any}): bo
  * @param {(string | string[])} element Element to check
  * @return {boolean}
  */
-export function isArray(element: string | string[] | {[name: string]: any}): boolean {
+export function isArray(element: string | string[] | { [name: string]: any }): boolean {
   return Array.isArray(element);
 }
 
@@ -27,8 +27,8 @@ export function isArray(element: string | string[] | {[name: string]: any}): boo
  * @param {(string | string[] | {[name: string]: any})} element Element to check
  * @return {boolean}
  */
-export function isObject(element: string | string[] | {[name: string]: any}): boolean {
-  return typeof element === 'object';
+export function isObject(element: string | string[] | { [name: string]: any }): boolean {
+  return typeof element === "object";
 }
 
 /**
@@ -39,5 +39,5 @@ export function isObject(element: string | string[] | {[name: string]: any}): bo
  * @return {boolean}
  */
 export function isBoolean(element: string | string[] | number | boolean): boolean {
-  return typeof element === 'boolean';
+  return typeof element === "boolean";
 }
