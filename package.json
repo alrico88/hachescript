@@ -1,72 +1,60 @@
 {
-  "version": "1.2.0",
-  "license": "MIT",
-  "main": "dist/index.js",
-  "typings": "dist/index.d.ts",
-  "files": [
-    "dist",
-    "src"
-  ],
-  "engines": {
-    "node": ">=10"
-  },
-  "scripts": {
-    "start": "tsdx watch",
-    "build": "tsdx build",
-    "test": "tsdx test",
-    "lint": "tsdx lint",
-    "prepare": "tsdx build",
-    "docs": "typedoc src/index.ts --readme",
-    "coveralls": "tsdx test --coverage && cat ./coverage/lcov.info | ./node_modules/coveralls/bin/coveralls.js"
-  },
-  "peerDependencies": {},
-  "husky": {
-    "hooks": {
-      "pre-commit": "tsdx lint"
-    }
-  },
-  "prettier": {
-    "printWidth": 80,
-    "semi": true,
-    "singleQuote": true,
-    "trailingComma": "es5"
-  },
   "name": "hachescript",
+  "version": "1.2.0",
   "description": "Create HTML strings using JavaScript, anywhere",
-  "author": "Alberto Rico",
   "keywords": [
     "HTML",
-    "string",
-    "selector"
+    "selector",
+    "string"
   ],
-  "module": "dist/hachescript.esm.js",
-  "size-limit": [
-    {
-      "path": "dist/hachescript.cjs.production.min.js",
-      "limit": "10 KB"
-    },
-    {
-      "path": "dist/hachescript.esm.js",
-      "limit": "10 KB"
-    }
-  ],
-  "repository": {
-    "url": "https://github.com/alrico88/hachescript"
+  "homepage": "https://github.com/alrico88/hachescript#readme",
+  "bugs": {
+    "url": "https://github.com/alrico88/hachescript/issues"
   },
-  "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^4.17.0",
-    "@typescript-eslint/parser": "^4.17.0",
-    "coveralls": "^3.1.0",
-    "eslint": "^7.23.0",
-    "husky": "^6.0.0",
-    "tsdx": "^0.14.1",
-    "tslib": "^2.1.0",
-    "typedoc": "^0.20.34",
-    "typedoc-plugin-markdown": "^3.6.0",
-    "typescript": "^4.2.3"
+  "license": "MIT",
+  "author": "Alberto Rico",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alrico88/hachescript.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
+    "coverage": "vp test run --coverage",
+    "check": "vp check",
+    "docs": "typedoc src/index.ts --plugin typedoc-plugin-markdown --readme none",
+    "prepublishOnly": "vp run build",
+    "prepare": "vp config"
   },
   "dependencies": {
-    "param-case": "^3.0.4"
+    "change-case": "^5.4.4"
   },
-  "sideEffects": false
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@vitest/coverage-v8": "5.1.1",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typescript": "^6.0.3",
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.1"
+  },
+  "packageManager": "bun@1.4.5"
 }

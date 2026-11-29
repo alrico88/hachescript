@@ -9,6 +9,6 @@ export function populateId(id: string | undefined): string {
   if (id !== undefined) {
     return `id="${id}"`;
   } else {
-    return '';
+    return "";
   }
 }

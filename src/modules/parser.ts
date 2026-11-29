@@ -1,5 +1,5 @@
-import {HTMLAttrs} from './attributes';
-import {isArray, isObject, isString} from './types';
+import type { HTMLAttrs } from "./attributes.ts";
+import { isArray, isObject, isString } from "./types.ts";
 
 export interface Selector {
   tag: string;
@@ -14,9 +14,9 @@ export interface Selector {
  * @return {string} The HTML tag
  */
 function parseTag(selector: string): string {
-  const hasNoTag = selector.startsWith('#') || selector.startsWith('.') || selector.length === 0;
+  const hasNoTag = selector.startsWith("#") || selector.startsWith(".") || selector.length === 0;
 
-  return hasNoTag ? 'div' : selector.split(/[#,.]/g)[0];
+  return hasNoTag ? "div" : selector.split(/[#,.]/g)[0];
 }
 
 /**
@@ -31,12 +31,12 @@ function parseId(selector: string, attributes: HTMLAttrs): string | undefined {
     return attributes.id;
   }
 
-  const start = selector.indexOf('#');
+  const start = selector.indexOf("#");
 
   if (start !== -1) {
     const stringFromStart = selector.slice(start + 1);
 
-    const end = stringFromStart.indexOf('.');
+    const end = stringFromStart.indexOf(".");
 
     if (end === -1) {
       return stringFromStart;
@@ -60,10 +60,10 @@ function parseClasses(selector: string, id?: string, attributes?: HTMLAttrs): st
   let selectorToUse = selector;
 
   if (id !== undefined) {
-    selectorToUse = selectorToUse.replace(`#${id}`, '');
+    selectorToUse = selectorToUse.replace(`#${id}`, "");
   }
 
-  const [, ...classes] = selectorToUse.split('.');
+  const [, ...classes] = selectorToUse.split(".");
 
   const additionalClasses: string[] = [];
 
@@ -71,7 +71,7 @@ function parseClasses(selector: string, id?: string, attributes?: HTMLAttrs): st
     if (isString(attributes.class)) {
       additionalClasses.push(attributes.class as string);
     } else if (isArray(attributes.class)) {
-      additionalClasses.push(...attributes.class as string[]);
+      additionalClasses.push(...(attributes.class as string[]));
     } else if (isObject(attributes.class)) {
       Object.entries(attributes.class).forEach(([className, enabled]) => {
         if (enabled === true) {

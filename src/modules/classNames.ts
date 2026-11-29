@@ -6,5 +6,5 @@
  * @return {string}
  */
 export function populateClass(classNames: string[] | undefined): string {
-  return classNames !== undefined && classNames.length > 0 ? `class="${classNames.join(' ')}"` : '';
+  return classNames !== undefined && classNames.length > 0 ? `class="${classNames.join(" ")}"` : "";
 }

@@ -1,39 +1,39 @@
-import {paramCase} from 'param-case';
-import {isBoolean} from './types';
+import { kebabCase } from "change-case";
+import { isBoolean } from "./types.ts";
 
 const booleanAttributes = [
-  'allowfullscreen',
-  'allowpaymentrequest',
-  'async',
-  'autofocus',
-  'autoplay',
-  'checked',
-  'controls',
-  'default',
-  'disabled',
-  'formnovalidate',
-  'hidden',
-  'ismap',
-  'itemscope',
-  'loop',
-  'multiple',
-  'muted',
-  'nomodule',
-  'novalidate',
-  'open',
-  'playsinline',
-  'readonly',
-  'required',
-  'reversed',
-  'selected',
-  'truespeed',
+  "allowfullscreen",
+  "allowpaymentrequest",
+  "async",
+  "autofocus",
+  "autoplay",
+  "checked",
+  "controls",
+  "default",
+  "disabled",
+  "formnovalidate",
+  "hidden",
+  "ismap",
+  "itemscope",
+  "loop",
+  "multiple",
+  "muted",
+  "nomodule",
+  "novalidate",
+  "open",
+  "playsinline",
+  "readonly",
+  "required",
+  "reversed",
+  "selected",
+  "truespeed",
 ];
 
 export interface HTMLAttrs {
   [prop: string]: any;
   id?: string;
-  class?: string | string[] | {[className: string]: boolean};
-  style?: {[styleProp: string]: string | number};
+  class?: string | string[] | { [className: string]: boolean };
+  style?: { [styleProp: string]: string | number };
   allowfullscreen?: boolean;
   allowpaymentrequest?: boolean;
   async?: boolean;
@@ -80,10 +80,10 @@ export function populateAttributes(attributes: HTMLAttrs): string {
     const styleAttrs: string[] = [];
 
     Object.entries(attributes.style).forEach(([prop, value]) => {
-      styleAttrs.push(`${paramCase(prop)}: ${value}`);
+      styleAttrs.push(`${kebabCase(prop)}: ${value}`);
     });
 
-    attributesStrings.push(`style="${styleAttrs.join('; ')}"`);
+    attributesStrings.push(`style="${styleAttrs.join("; ")}"`);
   }
 
   booleanAttributes.forEach((attr) => {
@@ -92,24 +92,27 @@ export function populateAttributes(attributes: HTMLAttrs): string {
     }
   });
 
-  const attrsToOmit = ['id', 'class', 'style', ...booleanAttributes];
+  const attrsToOmit = ["id", "class", "style", ...booleanAttributes];
 
   const initHTMLArray: HTMLAttrItem[] = [];
 
-  const attrsAsArray: HTMLAttrItem[] = Object.entries(attributes).reduce((agg, [attributeKey, attributeValue]) => {
-    if (!attrsToOmit.includes(attributeKey)) {
-      agg.push({
-        name: paramCase(attributeKey),
-        value: attributeValue,
-      });
-    }
+  const attrsAsArray: HTMLAttrItem[] = Object.entries(attributes).reduce(
+    (agg, [attributeKey, attributeValue]) => {
+      if (!attrsToOmit.includes(attributeKey)) {
+        agg.push({
+          name: kebabCase(attributeKey),
+          value: attributeValue,
+        });
+      }
 
-    return agg;
-  }, initHTMLArray);
+      return agg;
+    },
+    initHTMLArray,
+  );
 
-  attrsAsArray.forEach(({name, value}) => {
+  attrsAsArray.forEach(({ name, value }) => {
     attributesStrings.push(isBoolean(value) ? name : `${name}="${value}"`);
   });
 
-  return attributesStrings.join(' ');
+  return attributesStrings.join(" ");
 }
